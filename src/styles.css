@@ -65,6 +65,7 @@ ul {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 ::selection {
@@ -4450,4 +4451,249 @@ summary:focus-visible {
   letter-spacing: 0.03em;
   color: #7b5432;
   cursor: pointer;
+}
+
+/* ---------- improvement pass: order strip, tap targets, mobile spacing ---------- */
+
+.howto {
+  position: relative;
+  z-index: 2;
+  padding: 0 clamp(20px, 6vw, 80px) clamp(22px, 3.4vw, 40px);
+}
+
+.howto__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  padding: 15px clamp(18px, 2.6vw, 28px);
+  border-radius: 18px;
+}
+
+.howto__label {
+  flex: 0 0 auto;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #96683f;
+}
+
+.howto__steps {
+  display: flex;
+  flex: 1 1 520px;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto__steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(58, 45, 35, 0.72);
+}
+
+.howto__n {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .howto__steps {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Tap targets of at least 44px on phones and small tablets. */
+
+@media (max-width: 860px) {
+  .nav__cmp,
+  .nav__bag,
+  .nav__menu {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav__menu {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand {
+    min-height: 44px;
+  }
+
+  .page--bar {
+    --bar: 44px;
+  }
+
+  .banner {
+    height: 44px;
+  }
+
+  .banner button {
+    right: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+  }
+
+  .search {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .search input {
+    height: 44px;
+  }
+
+  .chip,
+  .highlights a,
+  .recent-search button:not(.text-link),
+  .sort select,
+  .search,
+  .card__view,
+  .card__add,
+  .suggest button,
+  .quick__ask,
+  .sheet__remove,
+  .sheet__close,
+  .menu-list--small button {
+    min-height: 44px;
+  }
+
+  .stickybar__bag,
+  .stickybar__wa {
+    min-height: 46px;
+  }
+
+  .chip,
+  .highlights a,
+  .recent-search button:not(.text-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card__view,
+  .card__add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quick__ask,
+  .sheet__remove {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sheet__close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .search__clear {
+    position: relative;
+  }
+
+  .search__clear::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+  }
+
+  .card__save,
+  .card__cmp {
+    top: 10px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .card__save {
+    right: 10px;
+  }
+
+  .card__cmp {
+    left: 10px;
+  }
+
+  .qty button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .qty span {
+    min-width: 24px;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer__col {
+    gap: 0;
+  }
+
+  .footer__col a,
+  .footer__col button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .shelf__ask {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .lightbox__nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox__zoom {
+    padding: 6px 8px;
+  }
+
+  .lightbox__zoom button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .totop {
+    width: 44px;
+    height: 44px;
+  }
+
+  .toast__undo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .swatch {
+    min-height: 44px;
+  }
+}
+
+/* Keep the last row clear of the sticky bar on small screens. */
+
+@media (max-width: 760px) {
+  .page {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
 }

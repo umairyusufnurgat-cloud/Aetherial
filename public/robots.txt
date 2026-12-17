@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aetherial-3f8p6i.freebuff.site/sitemap.xml
