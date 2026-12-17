@@ -3,6 +3,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import { motion, useScroll, useSpring, type Variants } from 'framer-motion'
@@ -174,42 +175,56 @@ const shelf = [
     note: 'Two metres, light and soft',
     img: '/images/chiffon.jpg',
     alt: 'Folded chiffon hijabs in blush, ivory and sage on a cream cloth',
+    w: 880,
+    h: 1184,
   },
   {
     name: 'Premium satin',
     note: 'A soft shine for special days',
     img: '/images/satin.jpg',
     alt: 'Champagne satin hijab draped over a pale oak stand',
+    w: 880,
+    h: 1184,
   },
   {
     name: 'Jerseys hijab',
     note: 'Soft stretch, holds its shape',
     img: '/images/jersey.jpg',
     alt: 'Dusty rose jersey hijab draped on a travertine plinth',
+    w: 880,
+    h: 1184,
   },
   {
     name: 'Cotton hijab',
     note: 'Cool and breathable',
     img: '/images/cotton.jpg',
     alt: 'Folded sand beige cotton hijab on a pale travertine surface',
+    w: 880,
+    h: 1184,
   },
   {
     name: 'Digital print',
     note: 'Fine prints on chiffon',
     img: '/images/print.jpg',
     alt: 'Floral print chiffon hijab in cream and dusty rose',
+    w: 880,
+    h: 1184,
   },
   {
     name: 'Hijab pins',
     note: 'The small finish to every wrap',
     img: '/images/pins.jpg',
     alt: 'Gold hijab pins on folded blush silk',
+    w: 880,
+    h: 1184,
   },
   {
     name: 'In stock',
     note: 'This is what is on the shelf',
     img: '/images/store.jpg',
     alt: 'Pale oak shelves with folded hijabs in blush, cream and sage',
+    w: 900,
+    h: 669,
   },
 ]
 
@@ -237,6 +252,13 @@ const promises = [
   { n: '01', title: 'Order on WhatsApp', note: 'Send a message to see what is in stock.' },
   { n: '02', title: 'Delivery', note: 'Ask us for the delivery fee to your area.' },
   { n: '03', title: 'Reviews', note: 'Read real customer words in our Reviews highlight.' },
+]
+
+/** Three plain steps for the strip near the top of the page. */
+const howTo = [
+  'Pick what you like from the collection.',
+  'Add it to the bag, or ask us on WhatsApp.',
+  'Send us your order. We confirm the colours, price and delivery.',
 ]
 
 const faqs = [
@@ -405,6 +427,7 @@ function Nav({
   onOpenBag,
   onOpenCompare,
   onOpenMenu,
+  onOrder,
 }: {
   bagCount: number
   active: string
@@ -412,6 +435,7 @@ function Nav({
   onOpenBag: () => void
   onOpenCompare: () => void
   onOpenMenu: () => void
+  onOrder: (event: ReactMouseEvent<HTMLAnchorElement>) => void
 }) {
   const [solid, setSolid] = useState(false)
 
@@ -460,7 +484,13 @@ function Nav({
           <span className="nav__bag-label">Bag</span>
           <span className="nav__bag-count">{bagCount}</span>
         </button>
-        <a className="nav__cta" href={WHATSAPP} target="_blank" rel="noreferrer">
+        <a
+          className="nav__cta"
+          href={WHATSAPP}
+          target="_blank"
+          rel="noreferrer"
+          onClick={onOrder}
+        >
           Order on WhatsApp
         </a>
         <button
@@ -507,20 +537,38 @@ function HeroStack() {
       ref={ref}
       onPointerMove={move}
       onPointerLeave={reset}
-      aria-label="Chiffon, satin and hijab pins from the shop"
-      role="img"
+      aria-label="Photos from the shop"
+      role="group"
     >
       <span className="stack__ring" aria-hidden="true">
         <span>2m</span>
       </span>
       <figure className="stack__card stack__card--back">
-        <img src="/images/pins.jpg" alt="" loading="eager" />
+        <img
+          src="/images/pins.jpg"
+          alt="Gold hijab pins on folded blush silk"
+          width={880}
+          height={1184}
+          loading="eager"
+        />
       </figure>
       <figure className="stack__card stack__card--mid">
-        <img src="/images/jersey.jpg" alt="" loading="eager" />
+        <img
+          src="/images/jersey.jpg"
+          alt="Dusty rose jersey hijab draped on a travertine plinth"
+          width={880}
+          height={1184}
+          loading="eager"
+        />
       </figure>
       <figure className="stack__card stack__card--main">
-        <img src="/images/chiffon.jpg" alt="" loading="eager" />
+        <img
+          src="/images/chiffon.jpg"
+          alt="Folded chiffon hijabs in blush, ivory and sage on a cream cloth"
+          width={880}
+          height={1184}
+          loading="eager"
+        />
         <figcaption>
           <span>2m chiffon</span>
           <em>In stock now</em>
@@ -578,7 +626,14 @@ function PieceCard({
       onPointerLeave={reset}
     >
       <div className="card__art">
-        <img src={piece.img} alt={piece.alt} loading="lazy" />
+        <img
+          src={piece.img}
+          alt={piece.alt}
+          width={880}
+          height={1184}
+          loading="lazy"
+          decoding="async"
+        />
         <span className="card__veil" aria-hidden="true" />
         <span className="card__shine" aria-hidden="true" />
         <button
@@ -677,7 +732,15 @@ function Shelf({ onOpen, onAsk }: { onOpen: (index: number) => void; onAsk: (tex
                 onClick={() => onOpen(i)}
                 aria-label={`Open ${item.name} photo large`}
               >
-                <img src={item.img} alt={item.alt} loading="lazy" draggable={false} />
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  width={item.w}
+                  height={item.h}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
               </button>
               <figcaption>
                 <span>{item.name}</span>
@@ -714,7 +777,14 @@ function Shelf({ onOpen, onAsk }: { onOpen: (index: number) => void; onAsk: (tex
             aria-label={`Show ${item.name}`}
             aria-current={i === active}
           >
-            <img src={item.img} alt="" loading="lazy" />
+            <img
+              src={item.img}
+              alt={item.alt}
+              width={item.w}
+              height={item.h}
+              loading="lazy"
+              decoding="async"
+            />
           </button>
         ))}
       </div>
@@ -1146,7 +1216,13 @@ export default function App() {
 
 
   const orderMessage = () => {
-    const lines = bagRows.map(({ piece, qty }) => `• ${qty} × ${piece.name}`)
+    const askNames = bagRows
+      .filter(({ piece }) => piece.price === 'Ask price')
+      .map(({ piece }) => piece.name)
+    const lines = bagRows.map(
+      ({ piece, qty }) =>
+        `• ${qty} × ${piece.name}${piece.price === 'Ask price' ? ' (Ask price)' : ''}`,
+    )
     const details = [
       order.name.trim() ? `Name: ${order.name.trim()}` : '',
       order.phone.trim() ? `Phone: ${order.phone.trim()}` : '',
@@ -1160,7 +1236,10 @@ export default function App() {
       ...lines,
       ...(details.length ? ['', ...details] : []),
       '',
-      'Please send me the price of each piece and the delivery fee.',
+      'Please send me the colours you have and the delivery fee to my area.',
+      ...(askNames.length
+        ? [`Please also send me the price for: ${askNames.join(', ')} (the page shows “Ask price”).`]
+        : []),
     ].join('\n')
   }
 
@@ -1171,6 +1250,13 @@ export default function App() {
       'Open the chat and tell us your order.',
     )
     window.open(WHATSAPP, '_blank', 'noopener,noreferrer')
+  }
+
+  /** Open the WhatsApp group. If the bag has pieces, copy the order first. */
+  const orderOnWhatsApp = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (bagCount === 0) return
+    event.preventDefault()
+    void sendOrder()
   }
 
   const copyList = () =>
@@ -1352,6 +1438,7 @@ export default function App() {
         onOpenBag={() => setBagOpen(true)}
         onOpenCompare={() => setCompareOpen(true)}
         onOpenMenu={() => setMenuOpen(true)}
+        onOrder={orderOnWhatsApp}
       />
 
       <nav className="rail" aria-label="Sections">
@@ -1411,7 +1498,13 @@ export default function App() {
                 See what is in stock
                 <span aria-hidden="true">→</span>
               </a>
-              <a className="button button--ghost" href={WHATSAPP} target="_blank" rel="noreferrer">
+              <a
+                className="button button--ghost"
+                href={WHATSAPP}
+                target="_blank"
+                rel="noreferrer"
+                onClick={orderOnWhatsApp}
+              >
                 Order on WhatsApp
               </a>
             </motion.div>
@@ -1439,6 +1532,30 @@ export default function App() {
               Scroll to discover
             </span>
             <span className="hero__meta">2m chiffon · Premium satin · Jersey and cotton</span>
+          </motion.div>
+        </section>
+
+        <section className="howto" aria-labelledby="howto-title">
+          <motion.div
+            className="howto__inner glass"
+            variants={reveal}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-60px' }}
+          >
+            <p className="howto__label" id="howto-title">
+              How to order
+            </p>
+            <ol className="howto__steps">
+              {howTo.map((step, i) => (
+                <li key={step}>
+                  <span className="howto__n" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
           </motion.div>
         </section>
 
@@ -1539,7 +1656,14 @@ export default function App() {
                         showPiece(piece)
                       }}
                     >
-                      <img src={piece.img} alt="" loading="lazy" />
+                      <img
+                        src={piece.img}
+                        alt={piece.alt}
+                        width={880}
+                        height={1184}
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <span>{piece.name}</span>
                       <em>{piece.line}</em>
                     </button>
@@ -1719,7 +1843,10 @@ export default function App() {
               <img
                 src="/images/lipcare.jpg"
                 alt="Pucker Up lip scrub and treatment set with rose petals"
+                width={880}
+                height={1184}
                 loading="lazy"
+                decoding="async"
               />
               <span className="feature__tag">Lip care</span>
             </div>
@@ -1796,7 +1923,14 @@ export default function App() {
                       className="pick"
                       onClick={() => showPiece(piece)}
                     >
-                      <img src={piece.img} alt="" loading="lazy" />
+                      <img
+                        src={piece.img}
+                        alt={piece.alt}
+                        width={880}
+                        height={1184}
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <span>{piece.name}</span>
                     </button>
                   )
@@ -1871,7 +2005,14 @@ export default function App() {
                   className="recent__item"
                   onClick={() => showPiece(piece)}
                 >
-                  <img src={piece.img} alt="" loading="lazy" />
+                  <img
+                    src={piece.img}
+                    alt={piece.alt}
+                    width={880}
+                    height={1184}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span>{piece.name}</span>
                 </button>
               ))}
@@ -1879,7 +2020,7 @@ export default function App() {
           </section>
         )}
 
-        <section className="promise-band" aria-label="How to order">
+        <section className="promise-band" aria-label="Ordering and reviews">
           <motion.div
             className="promise glass"
             variants={reveal}
@@ -2026,7 +2167,10 @@ export default function App() {
               <img
                 src="/images/store.jpg"
                 alt="Pale oak shelves with folded hijabs in blush, cream and sage"
+                width={900}
+                height={669}
                 loading="lazy"
+                decoding="async"
               />
               <figcaption>The boutique · Lusaka</figcaption>
             </figure>
@@ -2034,7 +2178,10 @@ export default function App() {
               <img
                 src="/images/cotton.jpg"
                 alt="Folded sand beige cotton hijab on a pale travertine surface"
+                width={880}
+                height={1184}
                 loading="lazy"
+                decoding="async"
               />
               <figcaption>Cotton hijab</figcaption>
             </figure>
@@ -2212,11 +2359,22 @@ export default function App() {
       </button>
 
       <div className="stickybar" aria-label="Quick actions">
-        <button type="button" className="stickybar__bag" onClick={() => setBagOpen(true)}>
+        <button
+          type="button"
+          className="stickybar__bag"
+          onClick={() => setBagOpen(true)}
+          aria-label={`Open bag, ${bagCount} items`}
+        >
           Bag
           <span>{bagCount}</span>
         </button>
-        <a className="stickybar__wa" href={WHATSAPP} target="_blank" rel="noreferrer">
+        <a
+          className="stickybar__wa"
+          href={WHATSAPP}
+          target="_blank"
+          rel="noreferrer"
+          onClick={orderOnWhatsApp}
+        >
           Order on WhatsApp
         </a>
       </div>
@@ -2328,7 +2486,14 @@ export default function App() {
                 <ul className="sheet__list">
                   {bagRows.map(({ piece, qty }) => (
                     <li className="sheet__row" key={piece.name}>
-                      <img src={piece.img} alt="" loading="lazy" />
+                      <img
+                        src={piece.img}
+                        alt={piece.alt}
+                        width={880}
+                        height={1184}
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <div className="sheet__info">
                         <span className="sheet__name">{piece.name}</span>
                         <span className="sheet__line">{piece.line}</span>
@@ -2496,10 +2661,15 @@ export default function App() {
                   onClick={() => openLightboxFor(openPiece)}
                   aria-label={`See the ${openPiece.name} photo large`}
                 >
-                  <img src={openPiece.img} alt={openPiece.alt} />
+                  <img
+                    src={openPiece.img}
+                    alt={openPiece.alt}
+                    width={880}
+                    height={1184}
+                  />
                 </button>
               ) : (
-                <img src={openPiece.img} alt={openPiece.alt} />
+                <img src={openPiece.img} alt={openPiece.alt} width={880} height={1184} />
               )}
               <span className="card__tag">{openPiece.tag}</span>
             </div>
@@ -2589,6 +2759,8 @@ export default function App() {
               <img
                 src={shelf[lightbox].img}
                 alt={shelf[lightbox].alt}
+                width={shelf[lightbox].w}
+                height={shelf[lightbox].h}
                 style={{ transform: `scale(${zoom})` }}
               />
             </div>
@@ -2687,7 +2859,14 @@ export default function App() {
               <div className="cmp">
                 {comparePieces.map((piece) => (
                   <div className="cmp__row" key={piece.name}>
-                    <img src={piece.img} alt="" loading="lazy" />
+                    <img
+                      src={piece.img}
+                      alt={piece.alt}
+                      width={880}
+                      height={1184}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <div className="cmp__info">
                       <span className="cmp__name">{piece.name}</span>
                       <span className="cmp__line">{piece.line}</span>
